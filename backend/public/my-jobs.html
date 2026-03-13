@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Jobs</title>
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f4f6f9;
+        color: #333;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background: #1f2937;
+        color: white;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 22px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-right: 20px;
+        font-weight: 500;
+      }
+
+      nav a:hover {
+        text-decoration: underline;
+      }
+
+      #logoutBtn {
+        background: #ef4444;
+        border: none;
+        padding: 8px 14px;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      #logoutBtn:hover {
+        background: #dc2626;
+      }
+
+      .my-jobs-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+      }
+
+      .progress-section {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        margin-bottom: 20px;
+      }
+
+      .progress-section h3 {
+        margin-top: 0;
+        margin-bottom: 10px;
+      }
+
+      #batchProgress {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2563eb;
+      }
+
+      .filters {
+        background: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .filters select {
+        padding: 6px 10px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+      }
+
+      #myJobs {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .job-card {
+        background: white;
+        padding: 18px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        transition: transform 0.15s ease;
+      }
+
+      .job-card:hover {
+        transform: translateY(-2px);
+      }
+
+      .job-card h3 {
+        margin-top: 0;
+        margin-bottom: 10px;
+      }
+
+      .job-card p {
+        margin: 5px 0;
+      }
+
+      .submitBtn {
+        margin-top: 10px;
+        padding: 7px 12px;
+        border: none;
+        background: #2563eb;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .submitBtn:hover {
+        background: #1d4ed8;
+      }
+
+      .batch-complete {
+        margin-top: 15px;
+        padding: 15px;
+        background: #ecfdf5;
+        border: 1px solid #10b981;
+        border-radius: 6px;
+      }
+
+      #requestPaymentBtn {
+        margin-top: 10px;
+        padding: 8px 14px;
+        border: none;
+        background: #10b981;
+        color: white;
+        border-radius: 5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      #requestPaymentBtn:hover {
+        background: #059669;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>My Jobs</h1>
+
+      <nav>
+        <a href="/dashboard.html">Dashboard</a>
+      </nav>
+
+      <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main class="my-jobs-container">
+      <div class="progress-section">
+        <h3>Batch Progress</h3>
+        <p id="batchProgress">Loading...</p>
+      </div>
+
+      <div class="filters">
+        <label>Filter by Status:</label>
+
+        <select id="filterStatus">
+          <option value="">All</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+
+      <div id="myJobs"></div>
+    </main>
+
+    <script src="my-jobs.js"></script>
+  </body>
+</html>

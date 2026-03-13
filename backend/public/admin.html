@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Upwork Writers</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: left;
+      }
+      th {
+        background: #2a6f4f;
+        color: white;
+      }
+      button {
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+      }
+      .approveBtn {
+        background: #16a34a;
+        color: white;
+      }
+      .rejectBtn {
+        background: #dc2626;
+        color: white;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <h1>Admin Dashboard</h1>
+      <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main>
+      <h2>Payment Requests</h2>
+      <table id="paymentTable">
+        <thead>
+          <tr>
+            <th>User Phone</th>
+            <th>MPESA Message</th>
+            <th>Batch Size</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Requests will load here -->
+        </tbody>
+      </table>
+      <h2>Jobs Submitted</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Job Title</th>
+            <th>Writer</th>
+            <th>Price</th>
+            <th>Batch</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="submittedJobsTable"></tbody>
+      </table>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
